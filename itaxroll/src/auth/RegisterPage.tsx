@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { createUserWithEmailAndPassword } from 'firebase/auth'
+import { FirebaseError } from 'firebase/app'
 import { Link, useNavigate } from 'react-router-dom'
 import { auth } from './firebase'
 
@@ -17,8 +18,13 @@ export default function RegisterPage() {
     try {
       await createUserWithEmailAndPassword(auth, email, password)
       navigate('/')
-    } catch (err: any) {
-      setError(err?.message ?? 'Registration failed')
+    } catch (err: unknown) {
+      const message = err instanceof FirebaseError
+        ? err.message
+        : err instanceof Error
+        ? err.message
+        : 'Registration failed'
+      setError(message)
     } finally {
       setLoading(false)
     }
