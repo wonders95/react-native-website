@@ -11,6 +11,7 @@ import CreateSimulationPage from './pages/admin/CreateSimulationPage'
 import ManageLearnersPage from './pages/admin/ManageLearnersPage'
 import ReportsPage from './pages/admin/ReportsPage'
 import { AuthProvider, useAuth } from './context/AuthContext'
+import { SimulationProvider } from './context/SimulationContext'
 
 function PrivateRoute({ children, roles }) {
   const { user } = useAuth()
@@ -22,10 +23,11 @@ function PrivateRoute({ children, roles }) {
 function App() {
   return (
     <AuthProvider>
-      <div className="min-h-screen bg-gray-50 text-gray-900">
-        <Navbar />
-        <main className="mx-auto max-w-7xl px-4 py-6">
-          <Routes>
+      <SimulationProvider>
+        <div className="min-h-screen bg-gray-50 text-gray-900">
+          <Navbar />
+          <main className="mx-auto max-w-7xl px-4 py-6">
+            <Routes>
             <Route path="/" element={<DashboardPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
@@ -73,6 +75,7 @@ function App() {
         </main>
         <Toaster position="top-right" />
       </div>
+      </SimulationProvider>
     </AuthProvider>
   )
 }

@@ -1,6 +1,5 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import { SimulationProvider } from '../context/SimulationContext'
 
 export default function Navbar() {
   const { user, logout } = useAuth()
